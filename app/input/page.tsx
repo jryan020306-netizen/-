@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function InputPage() {
+function InputPageContent() {
   const searchParams = useSearchParams();
   const type = searchParams.get("type") || "normal";
 
@@ -130,6 +131,14 @@ export default function InputPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function InputPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: "80px" }}>Loading...</div>}>
+      <InputPageContent />
+    </Suspense>
   );
 }
 
