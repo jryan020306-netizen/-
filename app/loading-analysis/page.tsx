@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function LoadingAnalysisPage() {
+function LoadingAnalysisContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -163,5 +163,13 @@ export default function LoadingAnalysisPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function LoadingAnalysisPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LoadingAnalysisContent />
+    </Suspense>
   );
 }

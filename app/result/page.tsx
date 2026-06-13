@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function ResultPage() {
+function ResultPageContent() {
   const searchParams = useSearchParams();
   const type = searchParams.get("type") || "normal";
 
@@ -56,8 +57,7 @@ export default function ResultPage() {
     <main
       style={{
         minHeight: "100vh",
-        background:
-          `linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)), url('${result.bg}')`,
+        background: `linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)), url('${result.bg}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         color: "white",
@@ -178,6 +178,14 @@ export default function ResultPage() {
   );
 }
 
+export default function ResultPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResultPageContent />
+    </Suspense>
+  );
+}
+
 function Card({ title, text }: { title: string; text: string }) {
   return (
     <div
@@ -199,9 +207,7 @@ function Card({ title, text }: { title: string; text: string }) {
         AI ANALYSIS
       </p>
 
-      <h2 style={{ fontSize: "30px", marginBottom: "14px" }}>
-        {title}
-      </h2>
+      <h2 style={{ fontSize: "30px", marginBottom: "14px" }}>{title}</h2>
 
       <p style={{ color: "#ddd", fontSize: "18px", lineHeight: "1.7" }}>
         {text}
